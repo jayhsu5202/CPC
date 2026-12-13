@@ -11,15 +11,6 @@
   <a href="https://github.com/jayhsu5202/CPC/issues">回報問題</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/topics/pc-building">#PCBuilding</a>　
-  <a href="https://github.com/topics/pc-parts">#PCParts</a>　
-  <a href="https://github.com/topics/windows">#Windows</a>　
-  <a href="https://github.com/topics/python">#Python</a>　
-  <a href="https://github.com/topics/pyside6">#PySide6</a>　
-  <a href="https://github.com/topics/qt6">#Qt6</a>
-</p>
-
 ![CPC 三欄式介面　左側切換零件分類　中間比較商品　右側查看四件零件的報價總額](docs/images/demo-quote.png)
 
 ## 🚀 第一次使用

@@ -1,47 +1,98 @@
-# CPC 專業電腦估價工具
+<h1 align="center">CPC 專業電腦估價工具</h1>
 
-CPC 是一款 Windows 桌面工具，讓你在同一個視窗挑選電腦零件、查看總價，並將報價單匯出為 Excel 或 CSV。程式沒有預設資料來源，首次使用時請自行填入符合下方格式的兩個網址。
+<p align="center">
+  在同一個視窗挑零件　算預算　匯出報價單<br>
+  Windows 桌面版　繁體中文介面　免安裝 Python
+</p>
 
-[下載 Windows 執行檔與 SHA-256 校驗碼](https://github.com/jayhsu5202/CPC/releases/latest) · [啟動與設定](#啟動與設定) · [相容資料格式](#相容資料格式)
+<p align="center">
+  <a href="https://github.com/jayhsu5202/CPC/releases/latest/download/CPC.exe"><strong>⬇️ 下載 Windows 版</strong></a>　
+  <a href="https://github.com/jayhsu5202/CPC/releases/latest">版本資訊與校驗碼</a>　
+  <a href="https://github.com/jayhsu5202/CPC/issues">回報問題</a>
+</p>
 
-## 操作示範
+<p align="center">
+  <a href="https://github.com/topics/pc-building">#PCBuilding</a>　
+  <a href="https://github.com/topics/pc-parts">#PCParts</a>　
+  <a href="https://github.com/topics/windows">#Windows</a>　
+  <a href="https://github.com/topics/python">#Python</a>　
+  <a href="https://github.com/topics/pyside6">#PySide6</a>　
+  <a href="https://github.com/topics/qt6">#Qt6</a>
+</p>
 
-### 依分類挑選零件
+![CPC 三欄式介面　左側切換零件分類　中間比較商品　右側查看四件零件的報價總額](docs/images/demo-quote.png)
 
-從左側選擇「處理器 CPU」，在中間比較規格與價格。點商品旁的「＋」，就能將零件加入右側報價單。
+## 🚀 第一次使用
 
-![處理器分類中的型號、規格與單價](docs/images/demo-cpu-list.png)
+CPC 沒有預設資料來源　請先準備兩個符合下方資料格式的完整網址
 
-### 跨分類搜尋與多選
+1. 將 `CPC.exe` 放在有寫入權限的資料夾並開啟
+2. 點選右上角的 **設定來源**　分別貼上商品頁與即時價格網址
+3. 按 **儲存並更新**　下次開啟會自動沿用這組設定
 
-在頂端輸入 `NVMe`，可同時找到固態硬碟、外接盒等商品。勾選需要的項目，再按下方的「加入報價（可多選）」。
+| 設定欄位 | 需要的內容 |
+| --- | --- |
+| 商品頁網址 | 提供零件分類與商品編號的 HTML 頁面 |
+| 即時價格網址 | 提供各分類價格陣列的文字回應 |
 
-![全域搜尋 NVMe，勾選兩項商品準備加入報價](docs/images/demo-search.png)
+兩欄都支援 HTTP 與 HTTPS　建議優先使用 HTTPS
 
-### 調整數量與匯出報價單
+> **看得到商品頁卻無法更新價格**
+>
+> 請先核對第二欄是否誤填成商品頁網址<br>
+> 兩個網址可以來自同一個網站　但回傳的內容必須分別符合商品與價格格式
 
-切換分類時，右側會保留已選零件。用「＋」「－」調整數量，小計和總額會同步更新。確認後按「匯出報價單」即可存檔。
+<details>
+<summary>🔐 核對下載檔案的 SHA-256</summary>
 
-![四件商品的單價、數量、小計和報價總額](docs/images/demo-quote.png)
+從同一版 [Releases](https://github.com/jayhsu5202/CPC/releases/latest) 下載 `CPC.exe` 和 `SHA256SUMS.txt`
 
-截圖中的商品與價格是擷取當下的來源資料，僅用於操作示範，之後可能變動；實際使用的資料來源由使用者自行設定。
+在下載資料夾開啟 PowerShell　執行下列指令並比對兩行雜湊值
 
-## 啟動與設定
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\CPC.exe').Hash
+Get-Content -LiteralPath '.\SHA256SUMS.txt'
+```
 
-- **Windows 執行檔**　將 `CPC電腦估價.exe` 放在可寫入的資料夾，雙擊啟動即可，無須安裝 Python。
-- **從原始碼啟動**　安裝 Python 3.12，於本資料夾執行 `python -m pip install -r requirements.txt`，再雙擊 `run_qt.bat` 或執行 `python run_qt.py`。
+</details>
 
-首次啟動時，點「設定來源」，分別填入「商品頁網址」和「即時價格網址」。前者提供商品清單，後者提供價格陣列。兩欄皆必填，請填寫完整的 HTTP 或 HTTPS 網址。
+## 🧩 從選購到報價
 
-按「儲存並更新」後，下次啟動會沿用這組網址。日後可從工具列的「設定」修改。
+| 依分類比較規格 | 跨分類搜尋型號 |
+| --- | --- |
+| [![處理器分類與各型號單價](docs/images/demo-cpu-list.png)](docs/images/demo-cpu-list.png) | [![搜尋 NVMe 並勾選兩項商品](docs/images/demo-search.png)](docs/images/demo-search.png) |
+| 在左側選取處理器　用分類搜尋縮小範圍 | 在頂端搜尋 `NVMe`　同時查看固態硬碟與外接盒 |
 
-未設定完整時，程式不會連線。勾選自動更新後，每 15 分鐘更新一次。已加入報價單的商品保留加入時的單價。
+**加入零件**　點商品旁的 `＋` 加入單件　也可以勾選多項商品再按 **加入報價**
 
-設定以明文存於程式目錄下的 `data/settings.json`。`data/` 也存放下載快取，已由 Git 忽略。打包或分享資料夾時請排除整個 `data/`。價格請求會以商品頁網址作為 `Referer`，請使用可信任的來源，避免在網址中加入私密資訊。
+**調整預算**　在右側用 `＋` 和 `－` 調整數量　每項小計與報價總額會同步更新
 
-## 相容資料格式
+**更新價格**　可手動更新或每 15 分鐘自動更新　已加入報價單的零件保留加入時的單價
 
-兩個接點均使用 HTTP GET，回應採 CP950（Big5 擴充）編碼。資料提供者可依下列格式準備回應。
+**匯出清單**　可選擇當前報價單　單一分類或全部分類　支援 Excel 與 CSV
+
+> 若要保留這次估價　請在關閉程式前匯出報價單<br>
+> 截圖中的商品與價格僅供操作示範
+
+## 🛠️ 技術棧
+
+| 技術 | 在 CPC 中的用途 |
+| --- | --- |
+| Python 3.12 | [商品與報價模型](src/models.py)　數量與金額計算 |
+| PySide6 與 Qt 6 | [桌面介面](src/qt/app.py)　三欄式清單與背景更新 |
+| Requests | [讀取商品與價格](src/fetch.py)　處理 CP950 編碼 |
+| HTMLParser 與 re | [解析資料](src/parse.py)　依分類與商品編號對應價格 |
+| openpyxl 與 csv | [匯出報價](src/export.py)　Excel 分類工作表與 UTF-8 BOM 格式的 CSV |
+| PyInstaller | 打包成單一 Windows 執行檔 |
+
+## 🔌 資料來源規格
+
+CPC 先讀取商品頁建立清單　再用分類編號與商品編號查找即時價格
+
+兩個來源都使用 `HTTP GET`　回應編碼為 `CP950`　程式只讀取價格陣列並且不執行回應中的腳本
+
+<details>
+<summary><strong>查看商品頁與即時價格的最小範例</strong></summary>
 
 ### 商品頁 HTML
 
@@ -57,7 +108,9 @@ CPC 是一款 Windows 桌面工具，讓你在同一個視窗挑選電腦零件�
 </select>
 ```
 
-`n1` 表示分類 1。每個分類內的商品 `value` 須為唯一正整數，可跳號。品名後接 `, $` 與整數原價。`optgroup` 可省略。停用項目與純說明列只能顯示。
+`n1` 代表分類 1　每件商品的 `value` 在同一分類內必須是唯一的正整數　編號可以跳號
+
+品名後接 `, $` 與整數原價　`optgroup` 可省略　停用項目與說明列僅供顯示
 
 ### 即時價格文字
 
@@ -65,20 +118,47 @@ CPC 是一款 Windows 桌面工具，讓你在同一個視窗挑選電腦零件�
 c1 = [0, 3100, 99999]
 ```
 
-程式會附加 `Duty=1` 與 `ftime` 查詢參數。`ftime` 取自商品頁的 `Itime` 值，找不到時使用目前的 Unix 秒數。
+`c1` 對應 `n1`　以商品的 `value` 作為陣列索引　索引從 0 開始
 
-`c1` 對應分類 1。陣列從 0 開始，以商品 `value` 取價。範例中 A 以 3100 元加入報價，B 顯示無貨。缺價、0、99998（停售）與 99999（無貨）均不可加入。程式只解析數字陣列，不執行回應中的腳本。
+| 商品 | 查價位置 | 結果 |
+| --- | --- | --- |
+| 示範處理器 A | `c1[1]` | 原價 3200　以即時價 3100 加入報價 |
+| 示範處理器 B | `c1[2]` | `99999` 代表無貨　無法加入報價 |
 
-分類、商品和報價單的欄位定義見 `src/models.py`，完整解析規則見 `src/parse.py`。
+缺價與停售商品也無法加入報價　停售代碼為 `0` 或 `99998`
 
-## 自行建置 Windows 執行檔
+價格請求會附加 `Duty=1` 與 `ftime`　後者取自商品頁的 `Itime`　找不到時使用目前的 Unix 時間秒數
 
-安裝 Python 3.12 後，在專案根目錄開啟 PowerShell，執行下列指令。
+</details>
+
+### 本機設定與隱私
+
+網址以明文儲存在 `data/settings.json`　下載快取也保存在 `data/`　分享程式時請排除整個資料夾
+
+價格請求會將商品頁網址作為 `Referer` 傳送給價格來源　請使用可信任的來源並避免在網址中放入密碼或權杖
+
+## 🧑‍💻 開發與建置
+
+在 Windows 安裝 Python 3.12 後　從專案根目錄開啟 PowerShell
 
 ```powershell
-python -m pip install -r requirements.txt pyinstaller==6.22.3
-$iconPath = (Resolve-Path -LiteralPath freelancer.ico).Path
-python -m PyInstaller --noupx --onefile --windowed --name 'CPC電腦估價' --icon $iconPath --add-data "$iconPath;." --exclude-module wx --exclude-module PyQt5 --exclude-module PyQt6 --specpath build --workpath build/work --distpath dist run_qt.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run_qt.py
 ```
 
-建置完成後，執行檔位於 `dist/CPC電腦估價.exe`。若要核對從 Releases 下載的檔案，在下載目錄執行 `Get-FileHash -Algorithm SHA256 -LiteralPath '.\CPC電腦估價.exe'`，比對同一版 `SHA256SUMS.txt` 中的雜湊值。
+<details>
+<summary><strong>建置 Windows 單檔版</strong></summary>
+
+沿用上方的虛擬環境　建置完成後可在 `dist/CPC.exe` 找到執行檔
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pyinstaller==6.22.3
+$iconPath = (Resolve-Path -LiteralPath freelancer.ico).Path
+.\.venv\Scripts\python.exe -m PyInstaller --noupx --onefile --windowed `
+  --name CPC --icon $iconPath --add-data "$iconPath;." `
+  --exclude-module wx --exclude-module PyQt5 --exclude-module PyQt6 `
+  --specpath build --workpath build/work --distpath dist run_qt.py
+```
+
+</details>

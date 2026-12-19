@@ -13,8 +13,13 @@ def _decode_site(body: bytes) -> str:
     """Decode the source page using the original CP950-compatible format."""
     try:
         return body.decode("cp950")
-    except UnicodeDecodeError as exc:
-        raise ValueError("\u4f86\u6e90\u8cc7\u6599\u7de8\u78bc\u7570\u5e38\uff0c\u672a\u5957\u7528\u8cc7\u6599\uff1b\u8acb\u91cd\u65b0\u66f4\u65b0\u3002") from exc
+    except UnicodeDecodeError:
+        pass
+    text = body.decode("cp950", errors="replace")
+    replaced = text.count("\ufffd")
+    if replaced and replaced / max(len(text), 1) > 0.02:
+        raise ValueError("\u4f86\u6e90\u8cc7\u6599\u7de8\u78bc\u7570\u5e38\uff0c\u672a\u5957\u7528\u8cc7\u6599\uff1b\u8acb\u91cd\u65b0\u66f4\u65b0\u3002") from None
+    return text
 
 
 def _get(url, params=None, timeout=30, use_cache=False, cache=None, headers=None):

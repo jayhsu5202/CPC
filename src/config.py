@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 
 APP_NAME = "CPC\u96fb\u8166\u4f30\u50f9"
-APP_VERSION = "1.0.2"
+APP_VERSION = "1.0.3"
 
 if getattr(sys, "frozen", False):
     BASE = Path(sys.executable).resolve().parent

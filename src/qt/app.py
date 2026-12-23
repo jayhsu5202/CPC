@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 
-from PySide6.QtCore import QThread, QTimer, Qt, Signal, Slot
+from PySide6.QtCore import QSettings, QThread, QTimer, Qt, Signal, Slot
 from PySide6.QtGui import QIcon, QPainter, QPalette
 from PySide6.QtWidgets import (QApplication, QCheckBox, QFileDialog, QFrame, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QWidget)
@@ -208,6 +208,9 @@ class MainWindow(QMainWindow):
         self.quote_export = push('📄 匯出報價單', lambda: self.export_data('quote'), 'primary')
         self.update_button = push('⟳ 更新資料', self.load, 'success')
         self.auto_check = QCheckBox('自動更新(15分)')
+        self.preferences = QSettings(str(config.DATA_DIR / 'preferences.ini'), QSettings.Format.IniFormat)
+        saved = self.preferences.value('auto', True)
+        self.auto_check.setChecked(str(saved).strip().lower() not in ('false', '0', 'no', 'off'))
         self.auto_check.toggled.connect(self.toggle_auto)
         self.settings_button = push('設定', self.configure)
         self.settings_button.setToolTip('設定商品頁與即時價格網址')
@@ -517,6 +520,10 @@ class MainWindow(QMainWindow):
         self.schedule_auto()
 
     def toggle_auto(self, enabled):
+        self.preferences.setValue('auto', enabled)
+        self.preferences.sync()
+        if self.preferences.status() != QSettings.Status.NoError:
+            self.set_status('無法儲存自動更新設定', error=True)
         self.auto_timer.stop()
         if enabled and 'load' not in self.jobs:
             self.schedule_auto()
